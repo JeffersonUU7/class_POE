@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    /* 1. Configuración del Entorno de Ejecución */
+    "target": "ES2022",
+    "module": "CommonJS",
+
+    /* 2. Ubicación de Archivos */
+    "rootDir": "./",
+    "outDir": "./dist",
+
+    /* 3. Verificación de Tipos Estricta */
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+
+    /* 4. Compatibilidad y Rendimiento */
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+
+  /* 5. Archivos Incluidos en la Compilación */
+  "include": ["**/*.ts"]
+}

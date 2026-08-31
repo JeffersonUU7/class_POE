@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Verse - Registro de Héroes</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- ENCABEZADO -->
+        <header class="encabezado">
+
+            <div class="logo-spider">
+                🕷️
+            </div>
+
+            <div class="header-text">
+                <h1>
+                    SPIDER-<span class="highlight">VERSE</span>
+                </h1>
+
+                <p>
+                    Sistema de registro de héroes multiversales
+                </p>
+
+                <span class="dimension-tag">
+                    🌌 Multiverso activo
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="contenido">
+
+            <!-- FORMULARIO -->
+            <section class="glass-panel formulario">
+
+                <h2>🕷️ Reclutar héroe</h2>
+
+                <div class="campo">
+
+                    <label for="txtNombre">
+                        Nombre del héroe
+                    </label>
+
+                    <input
+                        type="text"
+                        id="txtNombre"
+                        placeholder="Ej. Spider-Man"
+                        maxlength="20"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="selectCarrera">
+                        Universo de origen
+                    </label>
+
+                    <select id="selectCarrera">
+
+                        <option value="Tierra-616">
+                            Tierra-616
+                        </option>
+
+                        <option value="Tierra-1610">
+                            Tierra-1610
+                        </option>
+
+                        <option value="Tierra-65">
+                            Tierra-65
+                        </option>
+
+                        <option value="Tierra-928">
+                            Tierra-928
+                        </option>
+
+                        <option value="Tierra-XXXX">
+                            Tierra-XXXX — Mi propio personaje
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="botones">
+
+                    <button
+                        type="button"
+                        id="btnAgregar"
+                        class="btn-spider"
+                    >
+                        🕷️ Reclutar
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnLimpiar"
+                        class="btn-dimension"
+                    >
+                        Limpiar
+                    </button>
+
+                </div>
+
+
+                <!-- CONTADOR -->
+                <div class="hero-counter">
+
+                    <span class="counter-label">
+                        Héroes registrados
+                    </span>
+
+                    <span
+                        id="contadorHeroes"
+                        class="counter-number"
+                    >
+                        0
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- LISTA DE HÉROES -->
+            <section class="glass-panel estudiantes">
+
+                <h2>🕸️ Héroes registrados</h2>
+
+
+                <!-- FILTROS -->
+                <div class="filtros">
+
+                    <div class="campo">
+
+                        <label for="selectFiltro">
+                            Filtrar héroes
+                        </label>
+
+                        <select id="selectFiltro">
+
+                            <option value="todos">
+                                Todos
+                            </option>
+
+                            <option value="favoritos">
+                                Solo favoritos
+                            </option>
+
+                            <option value="Tierra-616">
+                                Tierra-616
+                            </option>
+
+                            <option value="Tierra-1610">
+                                Tierra-1610
+                            </option>
+
+                            <option value="Tierra-65">
+                                Tierra-65
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="btnOrdenar"
+                        class="btn-ordenar"
+                    >
+                        🔤 Ordenar alfabéticamente
+                    </button>
+
+                </div>
+
+
+                <!-- LISTA -->
+                <div
+                    id="listaEstudiantes"
+                    class="hero-grid"
+                >
+
+                </div>
+
+
+                <!-- ESTADO VACÍO -->
+                <div
+                    id="emptyState"
+                    class="empty-state"
+                >
+
+                    <div class="empty-icon">
+                        🕷️
+                    </div>
+
+                    <p>
+                        No hay héroes registrados
+                    </p>
+
+                    <span class="empty-sub">
+                        Recluta el primer héroe del Spider-Verse
+                    </span>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="pie">
+
+            <div class="footer-content">
+
+                <p id="estado">
+                    Estado: Esperando reclutas del multiverso...
+                </p>
+
+                <div class="footer-details">
+
+                    <span>
+                        🌌 Último universo:
+                        <strong id="dimensionFooter">
+                            —
+                        </strong>
+                    </span>
+
+                    <span>
+                        ⚡ Spider-Verse
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="spider-web"></div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript generado por TypeScript -->
+    <script src="./script.js"></script>
+
+</body>
+</html>
