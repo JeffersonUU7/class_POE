@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Clientes - MVC</title>
+    <link rel="stylesheet" href="src/styles/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Sistema de Clientes</h1>
+
+        <form id="clientForm">
+            <input type="text" id="clientName" placeholder="Nombre del cliente">
+            <input type="email" id="clientEmail" placeholder="Email del cliente">
+            <button type="submit">➕ Agregar Cliente</button>
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <div id="clientsList" class="clients-list">
+            <p class="empty">No hay clientes registrados</p>
+        </div>
+    </div>
+
+    <script type="module" src="dist/main.js"></script>
+</body>
+</html>

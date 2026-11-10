@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e3f68" />
+    <title>CRUD de usuarios - Node.js y SQLite</title>
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <p class="eyebrow">TypeScript · Node.js · SQLite</p>
+        <h1>Registro de usuarios</h1>
+        <p>Busca, organiza y administra tus registros.</p>
+      </header>
+
+      <p id="appStatus" class="app-status" role="status" aria-live="polite">
+        Preparando la aplicación...
+      </p>
+
+      <section id="authSection" class="auth-section" aria-labelledby="authHeading">
+        <h2 id="authHeading">Accede a tu cuenta</h2>
+        <p class="section-description">Cada cuenta mantiene sus propios usuarios.</p>
+
+        <div class="auth-tabs" role="group" aria-label="Tipo de acceso">
+          <button id="showLogin" class="button button-secondary" type="button" aria-pressed="true">
+            Iniciar sesión
+          </button>
+          <button id="showRegister" class="button button-secondary" type="button" aria-pressed="false">
+            Crear cuenta
+          </button>
+        </div>
+
+        <form id="loginForm">
+          <label for="loginEmail">Correo electrónico</label>
+          <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+
+          <label for="loginPassword">Contraseña</label>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            autocomplete="current-password"
+            required
+          />
+          <button id="loginButton" class="button button-primary" type="submit">
+            Iniciar sesión
+          </button>
+        </form>
+
+        <form id="registerForm" hidden>
+          <label for="registerEmail">Correo electrónico</label>
+          <input
+            type="email"
+            id="registerEmail"
+            name="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+
+          <label for="registerPassword">Contraseña (mínimo 8 caracteres)</label>
+          <input
+            type="password"
+            id="registerPassword"
+            name="password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            required
+          />
+          <button id="registerButton" class="button button-primary" type="submit">
+            Crear cuenta
+          </button>
+        </form>
+        <div id="authMessage" class="message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="appSection" hidden>
+        <div class="account-bar">
+          <p>Sesión: <span id="accountEmail"></span></p>
+          <button id="logoutButton" class="button button-secondary" type="button">
+            Cerrar sesión
+          </button>
+        </div>
+
+        <section class="form-section" aria-labelledby="formHeading">
+          <h2 id="formHeading">Agregar usuario</h2>
+          <form id="userForm">
+            <label for="name">Nombre completo</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Ej. Ana Pérez"
+              maxlength="120"
+              autocomplete="name"
+              required
+            />
+
+            <label for="email">Correo electrónico</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="ana@ejemplo.com"
+              maxlength="254"
+              autocomplete="email"
+              required
+            />
+
+            <div class="form-actions">
+              <button id="submitButton" class="button button-primary" type="submit">
+                Agregar usuario
+              </button>
+              <button id="cancelButton" class="button button-secondary" type="button" hidden>
+                Cancelar edición
+              </button>
+            </div>
+          </form>
+          <div id="message" class="message" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="table-section" aria-labelledby="tableHeading">
+          <div class="section-heading">
+            <div>
+              <h2 id="tableHeading">Usuarios registrados</h2>
+              <span id="userCount" class="user-count">0 usuarios</span>
+            </div>
+            <button id="exportButton" class="button button-secondary" type="button">
+              Exportar CSV
+            </button>
+          </div>
+
+          <div class="list-tools">
+            <div class="search-control">
+              <label for="searchInput">Buscar por nombre o correo</label>
+              <input
+                type="search"
+                id="searchInput"
+                name="search"
+                placeholder="Escribe para buscar..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="page-size-control">
+              <label for="pageSize">Mostrar por página</label>
+              <select id="pageSize" name="pageSize">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Correo electrónico</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody"></tbody>
+            </table>
+          </div>
+
+          <nav class="pagination" aria-label="Paginación de usuarios">
+            <button id="previousPage" class="button button-secondary" type="button" disabled>
+              Anterior
+            </button>
+            <span id="pageInfo" aria-live="polite">Página 1 de 1</span>
+            <button id="nextPage" class="button button-secondary" type="button" disabled>
+              Siguiente
+            </button>
+          </nav>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
